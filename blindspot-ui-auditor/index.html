@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Find usability and accessibility blind spots in your website.">
+  <title>Blindspot — UI Auditor</title><link rel="stylesheet" href="styles.css">
+  <script defer src="lang.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="container nav">
+  <a class="brand" href="index.html"><span class="brand-mark">B.</span><span data-i18n="brand">Blindspot</span></a>
+  <nav class="nav-links"><a class="active" href="index.html" data-i18n="navHome">მთავარი</a><a href="auditor.html" data-i18n="navAudit">აუდიტორი</a><a href="pricing.html" data-i18n="navPricing">ტარიფები</a></nav>
+  <div class="nav-actions"><button class="lang-btn" type="button">EN</button><a class="btn btn-primary" href="auditor.html" data-i18n="navStart">შემოწმების დაწყება</a><button class="menu-btn" type="button" onclick="location.href='auditor.html'">☰</button></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="container hero-grid">
+  <div class="hero-copy">
+    <div class="eyebrow" data-i18n="heroEyebrow">დიზაინი, რომელიც ყველას ითვალისწინებს</div>
+    <h1 data-i18n="heroTitle">იპოვე ის, რასაც შენი ინტერფეისი ვერ ამჩნევს.</h1>
+    <p class="lead" data-i18n="heroLead">UI აუდიტორი, რომელიც შენს ვებსაიტს სხვადასხვა ტიპის მომხმარებლის პერსპექტივიდან ამოწმებს.</p>
+    <div class="hero-buttons"><a class="btn btn-primary" href="auditor.html" data-i18n="heroPrimary">შეამოწმე ვებსაიტი <span>→</span></a><a class="btn btn-secondary" href="pricing.html" data-i18n="heroSecondary">ნახე ტარიფები</a></div>
+    <p class="trust-line" data-i18n="trust">შექმნილია დიზაინერებისა და დეველოპერებისთვის.</p>
+  </div>
+  <div class="preview-shell" aria-label="Audit results preview">
+    <div class="preview-top"><div class="dots"><i></i><i></i><i></i></div><span class="preview-tag" data-i18n="previewBadge">ნაპოვნია 3 პრობლემა</span></div>
+    <div class="preview-panel">
+      <h3 data-i18n="previewTitle">აუდიტის მიმოხილვა</h3>
+      <div class="preview-row"><span class="issue-icon">◐</span><span data-i18n="issue1">დაბალი კონტრასტი მთავარ ღილაკზე</span><span class="severity" data-i18n="high">მაღალი</span></div>
+      <div class="preview-row"><span class="issue-icon warn">⌁</span><span data-i18n="issue2">ნავიგაციის წარწერები გაუგებარია</span><span class="severity medium" data-i18n="medium">საშუალო</span></div>
+      <div class="preview-row"><span class="issue-icon good">✓</span><span data-i18n="issue3">ფორმის ველს ხილული სათაური აკლია</span><span class="severity medium" data-i18n="low">დაბალი</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section section-white"><div class="container">
+  <div class="section-head"><div class="eyebrow" data-i18n="featureEyebrow">მეორე წყვილი თვალი</div><h2 data-i18n="featureTitle">უკეთესი გამოცდილება პრობლემების შემჩნევით იწყება.</h2><p class="lead" data-i18n="featureLead">ინტერფეისის მცირე გადაწყვეტილებებმა შეიძლება დიდი ბარიერები შექმნას.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon">◎</div><h3 data-i18n="f1Title">სხვადასხვა პერსპექტივა</h3><p data-i18n="f1Text">შეამოწმე გამოცდილება სხვადასხვა მომხმარებლის თვალით.</p></article>
+    <article class="feature-card"><div class="feature-icon">⌕</div><h3 data-i18n="f2Title">გასაგები შედეგები</h3><p data-i18n="f2Text">მიიღე მოკლე განმარტება, რა არის პრობლემა და რატომ.</p></article>
+    <article class="feature-card"><div class="feature-icon">⌘</div><h3 data-i18n="f3Title">პრაქტიკული საწყისი წერტილი</h3><p data-i18n="f3Text">ნახე კოდის შესწორების შეთავაზებები.</p></article>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><div class="eyebrow" data-i18n="howEyebrow">როგორ მუშაობს</div><h2 data-i18n="howTitle">სამი ნაბიჯი უფრო გასაგებ ინტერფეისამდე</h2></div>
+  <div class="steps">
+    <article class="step"><span class="step-num">01 / UPLOAD</span><h3 data-i18n="step1Title">ატვირთე პროექტი</h3><p data-i18n="step1Text">დაამატე ZIP ფაილი, რომელშიც HTML, CSS ან frontend-ის წყაროს ფაილებია.</p></article>
+    <article class="step"><span class="step-num">02 / SELECT</span><h3 data-i18n="step2Title">აირჩიე პერსპექტივა</h3><p data-i18n="step2Text">მიუთითე, როგორი მომხმარებლის გამოცდილების გათვალისწინებით გინდა აუდიტი.</p></article>
+    <article class="step"><span class="step-num">03 / IMPROVE</span><h3 data-i18n="step3Title">გაეცანი შედეგებს</h3><p data-i18n="step3Text">წაიკითხე აღმოჩენილი პრობლემები და ნახე შესწორების შეთავაზებები.</p></article>
+  </div>
+</div></section>
+
+<section class="section section-white"><div class="container"><div class="cta-band">
+  <div><h2 data-i18n="ctaTitle">გახადე შენი შემდეგი ინტერფეისი უფრო მარტივი.</h2><p data-i18n="ctaText">ჩაატარე პირველი შემოწმება და ნახე, რას შეიძლება ვერ ამჩნევდეს შენი დიზაინი.</p></div>
+  <a class="btn" href="auditor.html" data-i18n="ctaButton">აუდიტორის გახსნა →</a>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><span>© 2026 Blindspot</span><span data-i18n="footerText">კარგი ინტერფეისი ნაკლებ ადამიანს ტოვებს მიღმა.</span></div></footer>
+</body></html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blindspot — Auditor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="lang.js"></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+    ></script>
+    <script defer src="auditor.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">B.</span
+          ><span data-i18n="brand">Blindspot</span></a
+        >
+        <nav class="nav-links">
+          <a href="index.html" data-i18n="navHome">მთავარი</a
+          ><a class="active" href="auditor.html" data-i18n="navAudit"
+            >აუდიტორი</a
+          ><a href="pricing.html" data-i18n="navPricing">ტარიფები</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="lang-btn" type="button">EN</button
+          ><a class="btn btn-primary" href="pricing.html" data-i18n="navPricing"
+            >ტარიფები</a
+          ><button
+            class="menu-btn"
+            type="button"
+            onclick="location.href = 'pricing.html'"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-intro">
+        <div class="eyebrow" data-i18n="auditEyebrow">
+          შენი პროექტი, სხვა პერსპექტივიდან
+        </div>
+        <h1 data-i18n="auditTitle">UI ბრმა წერტილების აუდიტორი</h1>
+        <p class="lead" data-i18n="auditLead">
+          ატვირთე frontend პროექტი, აირჩიე მომხმარებლის პერსპექტივა და გაეცანი
+          პრაქტიკულ შედეგებს.
+        </p>
+      </section>
+      <section class="auditor-layout">
+        <div class="panel">
+          <h2 class="panel-title" data-i18n="uploadTitle">პროექტის ფაილები</h2>
+          <p class="panel-desc" data-i18n="uploadDesc">
+            აირჩიე ZIP ფაილი, რომელშიც ვებსაიტის კოდია.
+          </p>
+          <div class="file-drop">
+            <div class="file-symbol">↑</div>
+            <strong data-i18n="uploadHint">აირჩიე პროექტის ZIP</strong
+            ><input id="src" type="file" accept=".zip" />
+          </div>
+          <label class="field-label" for="role" data-i18n="roleLabel"
+            >ვისი პერსპექტივით შევამოწმოთ</label
+          >
+          <select class="select" id="role">
+            <option value="cb" data-i18n-option="roleColor">
+              მომხმარებელი, რომელსაც წითლისა და მწვანის გარჩევა უჭირს
+            </option>
+            <option value="old" data-i18n-option="roleOlder">
+              ხანდაზმული მომხმარებელი, რომელსაც ვებსაიტებთან მუშაობა უჭირს
+            </option>
+            <option value="buy" data-i18n-option="roleShopper">
+              მოუთმენელი მყიდველი, რომელსაც სწრაფად სურს შეძენა
+            </option>
+          </select>
+          <label class="field-label" for="apiKey" data-i18n="keyLabel"
+            >Gemini API გასაღები</label
+          >
+          <input
+            class="text-input"
+            id="apiKey"
+            type="password"
+            autocomplete="off"
+            placeholder="AIza..."
+          />
+          <p class="small muted" data-i18n="keyHint">
+            ეს ვერსია ბრაუზერში მუშაობს. აქ production გასაღები არ გამოიყენო.
+          </p>
+          <div class="notice" data-i18n="privacy">
+            ZIP ფაილი იგზავნება Google Gemini API-ში ანალიზისთვის. არ ატვირთო
+            საიდუმლო ინფორმაცია.
+          </div>
+          <button
+            class="btn btn-primary"
+            id="go"
+            style="width: 100%"
+            type="button"
+          >
+            <span data-i18n="runAudit">აუდიტის დაწყება</span> <span>→</span>
+          </button>
+          <p class="status" id="msg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="panel result-panel" id="res">
+          <h2 class="panel-title" data-i18n="resultTitle">აუდიტის შედეგები</h2>
+          <p class="panel-desc" data-i18n="resultDesc">
+            აქ გამოჩნდება პროექტში აღმოჩენილი პრობლემები.
+          </p>
+          <div id="empty" class="empty-state">
+            <div>
+              <div class="empty-icon">⌕</div>
+              <h3 data-i18n="emptyTitle">შედეგები აქ გამოჩნდება</h3>
+              <p data-i18n="emptyText">
+                ატვირთე ZIP, აირჩიე პერსპექტივა და დაიწყე აუდიტი.
+              </p>
+            </div>
+          </div>
+          <div id="results" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th data-i18n="colFile">ფაილი</th>
+                    <th data-i18n="colIssue">პრობლემა</th>
+                    <th data-i18n="colWhy">რატომ არის მნიშვნელოვანი</th>
+                    <th data-i18n="colSeverity">სიმძიმე</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <div class="result-actions">
+              <button
+                class="btn btn-secondary"
+                id="pro"
+                type="button"
+                data-i18n="premiumFix"
+              >
+                შესწორებების ნახვა</button
+              ><button
+                class="btn btn-secondary"
+                id="dl"
+                type="button"
+                data-i18n="downloadFix"
+              >
+                შესწორებების ჩამოტვირთვა
+              </button>
+            </div>
+            <p class="small muted" data-i18n="fixNote">
+              AI-ის მიერ შემოთავაზებული ცვლილებები გამოყენებამდე გადაამოწმე.
+            </p>
+            <pre class="code-box" id="code" hidden></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a href="index.html" data-i18n="backHome">მთავარზე დაბრუნება</a
+        ><span>© 2026 Blindspot</span>
+      </div>
+    </footer>
+  </body>
+</html>
